@@ -172,3 +172,14 @@ func TestPromptCanClearAFilterWithoutChangingDefaultSubmission(t *testing.T) {
 		t.Fatal("empty filter was not submitted")
 	}
 }
+
+func TestTextBoxCanReplacePlainTextWithEmptyBlocks(t *testing.T) {
+	v := NewTextBox(func(rune) {}, func() {})
+	v.Show("Plain", []string{"Old content"}, nil, "")
+	drawn(t, v, 40)
+	v.SetBlocks(nil)
+	drawn(t, v, 40)
+	if got := v.GetText(true); got != "" {
+		t.Fatalf("empty update retained %q", got)
+	}
+}

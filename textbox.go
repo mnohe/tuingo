@@ -488,6 +488,9 @@ func (v *TextBox) ShowBlocks(title string, blocks []Block, keys []Key, note stri
 // panels. Rendering is deferred until Draw, at the box's current inner width.
 func (v *TextBox) SetBlocks(blocks []Block) {
 	v.blocks = append([]Block{}, blocks...)
+	// Show may have supplied plain lines since the last block render. Compare
+	// against the actual content so an empty update can clear those lines too.
+	v.rendered = v.text.GetText(false)
 }
 
 // GetText returns the last rendered content, optionally stripping style tags.

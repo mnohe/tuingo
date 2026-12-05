@@ -1,4 +1,8 @@
-= tuingo 1.2.0
+= tuingo 1.2.1
+
+* `TextBox.SetBlocks` clears prior plain-line content when updated with an empty block list. Scroll and action behavior remain unchanged.
+
+== tuingo 1.2.0
 
 * `BoardScreen` and `Split` compose board views, status and footer without application drawing code.
 * `Finder` and `Selection` provide live search and keyed selection dialogs.
