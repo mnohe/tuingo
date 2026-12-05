@@ -91,6 +91,35 @@ func scenes() []scene {
 		}
 	}
 	return []scene{
+		{"board", 80, 18, func(s tcell.Screen) {
+			pane := tuingo.NewCardPane("Pending").SetRenderFunc(func(p *tuingo.CardPane, width int) {
+				title, body := tuingo.CardStyles("#3b82f6", "#ffffff", "#e5e7eb", true)
+				p.DrawGrid([]tuingo.CardItem{{ID: "one", Card: tuingo.Card{Label: "DOC-1", Text: "Write the release notes", Title: title, Body: body}}, {ID: "two", Card: tuingo.Card{Label: "DOC-2", Text: "Check the example board", Title: title, Body: body}}}, 26, 2)
+			})
+			b := tuingo.NewBoardScreen(pane)
+			b.Tabs.Set([]string{"Lanes", "Graph"}, 0)
+			b.Tabs.SetStamp("2 tasks")
+			b.Status.SetText("2 matching tasks")
+			b.Footer.Set("tab", "lane", "enter", "details", "q", "quit")
+			at(s, b, 0, 0, 80, 18)
+		}},
+		{"finder", 64, 10, func(s tcell.Screen) {
+			f := tuingo.NewFinder(func(string) []tuingo.FindItem {
+				return []tuingo.FindItem{{Key: "a", Label: "DOC-1", Text: "Write the release notes"}, {Key: "b", Label: "DOC-2", Text: "Check the board example"}}
+			}, func(string) {}, func() {})
+			f.SetText("DOC")
+			at(s, f, 0, 0, 64, 10)
+		}},
+		{"selection", 48, 7, func(s tcell.Screen) {
+			v := tuingo.NewSelection(func(string) {}, func() {})
+			v.Show("Projects", []tuingo.Option{{Key: "all", Label: "All projects"}, {Key: "docs", Label: "Documentation"}, {Key: "lib", Label: "Library"}}, "docs")
+			at(s, v, 0, 0, 48, 7)
+		}},
+		{"document", 72, 20, func(s tcell.Screen) {
+			v := tuingo.NewTextBox(func(rune) {}, func() {})
+			v.ShowBlocks("Details", []tuingo.Block{tuingo.RecordHeader{Label: "DOC-1", Title: "Write release notes", Foreground: "#ffffff", Background: "#3b82f6"}, tuingo.Fields{{Label: "State", Value: "Ready"}}, tuingo.Heading("Scope"), tuingo.Document("Describe the **new primitives** and `ShowBlocks`.\n- [x] Add usage examples\n- [ ] Review the generated pictures\n[red] remains literal text."), tuingo.Heading("History"), tuingo.Table{Rows: [][]string{{"05 Dec", "ready", "Examples and release notes are ready to review."}}}}, nil, "")
+			at(s, v, 0, 0, 72, 20)
+		}},
 		{"cardpane", 64, 12, func(s tcell.Screen) {
 			p := tuingo.NewCardPane("board")
 			colors := map[string][3]string{

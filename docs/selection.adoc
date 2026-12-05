@@ -1,0 +1,7 @@
+= Selection
+
+image::selection.svg[Selection list]
+
+`NewSelection(pick, close)` is a list of literal `Option` labels keyed by the application. `Show(title, options, current)` replaces its rows and highlights the current key. Arrow, page, Home and End navigation follow tview's list behavior; Enter reports the highlighted key and Escape calls close. Unlike `Choice`, selecting with Enter commits immediately, without a Space toggle.
+
+`Selected` reads the highlighted key so the application can retain it when refreshing rows. `Size` fits the labels and title to the screen for `Center` or `Anchor`. An empty list cannot select an item.

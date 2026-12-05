@@ -1,0 +1,11 @@
+= Document blocks
+
+image::document.svg[Formatted record]
+
+`Document` implements `Block` for authored text with headings (`==` or `##`), checked and unchecked task-list items, bold stars, italic underscores and backtick code. `Inline` renders the same inline vocabulary. This is a deliberately small formatting vocabulary, not a full Markdown or AsciiDoc parser. Unknown or unmatched syntax remains literal text.
+
+Authored tview tags are escaped. Terminal control and Unicode format characters are removed by `Clean`; newlines and tabs remain. `Literal` applies both cleaning and tview escaping. It removes control characters, not the printable remainder of an ANSI escape sequence.
+
+Compose `RecordHeader`, `Fields`, `Heading`, `Document`, `BulletList` and `Table` values in `TextBox.ShowBlocks`. Labels and values are literal except that `Document` and `BulletList` interpret the documented inline markup; header colors are trusted application configuration. `Fields` omits empty values. An empty `BulletList` shows a dim `(none)`.
+
+The application selects and orders information. Tuingo handles styling, escaping, wrapping and table reflow. Use `TextBox.SetBlocks` to replace content while retaining scroll, offered actions and open action panels. `ShowBlocks` continues to start at the beginning. `GetText` reads the last rendered content and `GetScrollOffset` inspects scrolling.

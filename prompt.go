@@ -10,8 +10,9 @@ import (
 // LinePrompt is a bordered question with a single-line input field.
 type LinePrompt struct {
 	*tview.Box
-	question string
-	field    *tview.InputField
+	question   string
+	field      *tview.InputField
+	allowEmpty bool
 }
 
 // Prompt asks for a line of text. Enter submits the trimmed answer when it is
@@ -28,11 +29,26 @@ func Prompt(text string, done func(answer string, ok bool)) *LinePrompt {
 		case tcell.KeyEsc:
 			done("", false)
 		case tcell.KeyEnter:
-			if answer := strings.TrimSpace(p.field.GetText()); answer != "" {
+			if answer := strings.TrimSpace(p.field.GetText()); answer != "" || p.allowEmpty {
 				done(answer, true)
 			}
 		}
 	})
+	return p
+}
+
+// SetAllowEmpty permits Enter to submit an empty answer. By default it does not.
+func (p *LinePrompt) SetAllowEmpty(allow bool) *LinePrompt { p.allowEmpty = allow; return p }
+
+// SetText sets the initial answer.
+func (p *LinePrompt) SetText(text string) *LinePrompt { p.field.SetText(text); return p }
+
+// GetText returns the current answer without trimming it.
+func (p *LinePrompt) GetText() string { return p.field.GetText() }
+
+// SetAcceptanceFunc validates edits and pastes, as tview.InputField does.
+func (p *LinePrompt) SetAcceptanceFunc(accept func(string, rune) bool) *LinePrompt {
+	p.field.SetAcceptanceFunc(accept)
 	return p
 }
 

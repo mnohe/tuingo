@@ -1,0 +1,18 @@
+= Board composition and card layout
+
+image::board.svg[Board screen]
+
+`NewBoardScreen(body)` provides tabs, a flexible content region, a status row and a footer. Set its `Tabs`, `Status` and `Footer` content on the UI loop. Set any of those fields to nil to omit it. `SetBody` switches views without replacing the chrome. Input and mouse events go to the body; application shortcuts remain with the owner.
+
+`Split(rows, parts...)` composes weighted `Part` values horizontally, or vertically when `rows` is true. It returns a `tview.Flex` for further configuration.
+
+`CardPane.SetRenderFunc` supplies content at the current inner width. Tuingo clears the old plane, invokes the callback, reconciles selection and reveals it. Call `Render` after a dataset change to reconcile rectangles before another input event. Do not perform I/O in render callbacks.
+
+[source,go]
+----
+pane.SetEmptyText("None.").SetRenderFunc(func(p *tuingo.CardPane, width int) {
+    p.DrawGrid(items, 26, max(1, width/27))
+})
+----
+
+`DrawGrid` consumes keyed `CardItem` values and handles row-major coordinates and horizontal parent navigation. Card widths below four are clamped; small viewports clip the plane. `DrawForest` stacks `TreeGroup` values with optional literal headings; the caller supplies topology and card presentation. Both methods add to the plane without clearing it, so they can be composed in an existing renderer.

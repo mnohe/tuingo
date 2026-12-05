@@ -1,5 +1,10 @@
 = The Tuingo primitives
 
+* link:board.adoc[`BoardScreen`, `Split`, grids and forests]: board composition and responsive card layout.
+* link:finder.adoc[`Finder`]: live query results with stable selection.
+* link:selection.adoc[`Selection`]: a keyed list selected with Enter.
+* link:document.adoc[Document blocks]: safe authored text, record headers, fields and lists.
+
 * link:cardpane.adoc[`CardPane`]: a scrolling board of cards, trees and lanes with directional navigation.
 * link:cardtitle.adoc[`CardTitle`]: a card label with a leading marker and trailing marks.
 * link:textbox.adoc[`TextBox`]: a scrolling text dialog with key legends and closing-action chips.

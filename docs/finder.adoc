@@ -1,0 +1,9 @@
+= Finder
+
+image::finder.svg[Live finder]
+
+`NewFinder(search, open, close)` combines a query field and live result list. `search` receives the query and returns `FindItem` values with unique keys, literal bold labels and literal descriptions. The application owns matching, ordering and the meaning of opening a match. Callbacks run synchronously on the UI loop; use a cached index rather than blocking I/O.
+
+Up and down move the highlight while typing remains in the field. Enter reports the selected key, Escape calls `close`. Printable keys such as q and r always edit the query. No match means Enter does nothing. Terminal controls are rejected from edits and removed from supplied labels.
+
+`Refresh` retains the highlighted key when the dataset changes. `SetText` changes the query; `GetText` and `Selected` inspect it. `SetSize(width, rows)` changes the preferred dimensions. Place it with `Center(f, f.Size)` or `Anchor(f, footer, key, f.Size)` and open it through a `Host`. Match descriptions refit at every draw without splitting grapheme clusters.

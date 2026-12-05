@@ -6,6 +6,8 @@ Terminal primitives built on https://github.com/rivo/tview[tview] and https://gi
 
 Browse the link:docs/index.adoc[primitive reference], and see link:examples/board.go[examples/board.go] for a complete board with navigation and selection highlighting. Run it with `go run ./examples`.
 
+Use `BoardScreen` for board chrome, `CardPane` render callbacks with `DrawGrid` or `DrawForest` for content, `Finder` for live search, and `TextBox.ShowBlocks` with document blocks for details. Applications provide data and actions; Tuingo handles layout and primitive interaction.
+
 == Install
 
 [source,sh]

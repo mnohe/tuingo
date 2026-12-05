@@ -37,6 +37,8 @@ type CardPane struct {
 	focused  tcell.Color
 	onSelect func(id string)
 	onChange func()
+	render   func(pane *CardPane, width int)
+	empty    string
 }
 
 // NewCardPane returns an empty pane with the given title in its border.
@@ -63,6 +65,36 @@ func (p *CardPane) SetSelectedFunc(fn func(id string)) *CardPane {
 func (p *CardPane) SetChangedFunc(fn func()) *CardPane {
 	p.onChange = fn
 	return p
+}
+
+// SetRenderFunc supplies the plane's contents at its inner width. It runs on
+// every draw and when Render is called, on the UI loop. The callback adds cells
+// and rectangles; Render clears old content and retains selection and scrolling.
+// Leave it nil to manage the plane directly with Clear, Put and Place.
+func (p *CardPane) SetRenderFunc(fn func(pane *CardPane, width int)) *CardPane {
+	p.render = fn
+	return p
+}
+
+// SetEmptyText sets a plain dim message for a callback-rendered plane without
+// rectangles. Empty text disables the message. The default is no message.
+func (p *CardPane) SetEmptyText(text string) *CardPane { p.empty = Clean(text); return p }
+
+// Render rebuilds callback-supplied content immediately. Use it after replacing
+// a dataset so input cannot act on a disappeared rectangle before the next draw.
+func (p *CardPane) Render() {
+	if p.render == nil {
+		return
+	}
+	selected := p.Selected()
+	_, _, width, _ := p.GetInnerRect()
+	p.Clear()
+	p.render(p, max(4, width))
+	if len(p.rects) == 0 && p.empty != "" {
+		p.Put(1, 0, p.empty, tcell.StyleDefault.Dim(true))
+	}
+	p.Select(selected)
+	p.Reveal()
 }
 
 // Clear empties the plane and the rectangles; the selection and scroll position stay, so a
@@ -240,6 +272,7 @@ func (p *CardPane) Offset() (x, y int) { return p.ox, p.oy }
 
 // Draw draws the border, then the window of the plane the viewport shows.
 func (p *CardPane) Draw(screen tcell.Screen) {
+	p.Render()
 	color := p.idle
 	if p.HasFocus() {
 		color = p.focused
