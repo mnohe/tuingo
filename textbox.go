@@ -483,3 +483,16 @@ func (v *TextBox) ShowBlocks(title string, blocks []Block, keys []Key, note stri
 	v.blocks = append([]Block{}, blocks...)
 	v.rendered = ""
 }
+
+// SetBlocks replaces content without resetting scroll, offered keys or open
+// panels. Rendering is deferred until Draw, at the box's current inner width.
+func (v *TextBox) SetBlocks(blocks []Block) {
+	v.blocks = append([]Block{}, blocks...)
+}
+
+// GetText returns the last rendered content, optionally stripping style tags.
+// Blocks are rendered on Draw; before the first draw it may be empty.
+func (v *TextBox) GetText(stripAllTags bool) string { return v.text.GetText(stripAllTags) }
+
+// GetScrollOffset returns the text's current row and column offsets.
+func (v *TextBox) GetScrollOffset() (int, int) { return v.text.GetScrollOffset() }

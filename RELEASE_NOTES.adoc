@@ -1,4 +1,15 @@
-= tuingo 1.1.0
+= tuingo 1.2.0
+
+* `BoardScreen` and `Split` compose board views, status and footer without application drawing code.
+* `Finder` and `Selection` provide live search and keyed selection dialogs.
+* `Document`, `Inline`, `RecordHeader`, `Fields`, `Heading` and `BulletList` format authored text safely.
+* `CardPane` supports render callbacks, empty-state text, card grids and grouped forests, preserving selection during reflow.
+* `TextBox.SetBlocks` updates content while retaining scroll and actions; text and scroll accessors support inspection.
+* `LinePrompt` supports initial text, edit validation and optional empty submissions.
+
+All additions preserve the existing public API. Applications still provide domain data, matching policies and actions. UI callbacks run on the application loop and should not block on I/O.
+
+== tuingo 1.1.0
 
 * `Confirm` shows Yes and No as answer chips. Enter leaves the question open. Use `y`, `n`, Escape, or click a chip.
 * `TextBox` supports per-key submenus with separate parent and child runes.
