@@ -32,3 +32,20 @@ redraw()
 The arrow keys and the vi keys `h`, `j`, `k` and `l` move it. Left follows the selection's parent link, right goes to the first rectangle hanging off the selection, and up and down go to the nearest rectangle in that direction, preferring the same column. After a move the pane calls the changed function and scrolls the least that brings the selection into view (`Reveal`). Enter passes the selected id to the selected function.
 
 The border and title are gray while the pane is idle and blue while it has focus; `SetFocusColors` changes both.
+
+== Remembering a view
+
+`CardPane.State` captures the selected card ID and scroll offsets. `RestoreState` restores them after content has been placed or rendered. If the saved card has disappeared, the current selection is kept. Restoring does not render, invoke callbacks or scroll the selection into view; negative offsets become zero.
+
+`CaptureViewState` captures several panes and their focused pane key. Supply stable keys independent of display titles and pane order. Keep one snapshot per switchable view; rebuilding the primitives does not invalidate the snapshot.
+
+[source,go]
+----
+saved := tuingo.CaptureViewState(panes, focusedKey)
+// Rebuild and render panes, keyed by their stable IDs.
+if key := saved.Restore(panes); key != "" {
+	app.SetFocus(panes[key])
+}
+----
+
+Missing panes are ignored and new panes retain their current state. When the saved focus pane has disappeared, `Restore` returns an empty key so the application can choose an appropriate fallback. Capture and restore on the UI loop. These helpers do not read or write settings files.

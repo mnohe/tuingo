@@ -1,5 +1,7 @@
 = Checklist
 
+`Selected` returns the highlighted row's key. Use `Update(rows, checked)` when refreshing a changing list: it follows that key through reordering and falls back to the current index, clamped to the last row, if the key disappears. `Mark` retains its existing index-based behaviour.
+
 A set of independent switches reads best as a list of ticks that change the moment a row is chosen, with no apply step. `Checklist` is a bordered, titled list of `[ ]` and `[x]` rows.
 
 image::checklist.svg[A dialog titled Show with Flagged ticked, a bold Team header, its dim rows Ann ticked and Bo, and Done tasks]

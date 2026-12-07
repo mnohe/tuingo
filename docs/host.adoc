@@ -34,3 +34,7 @@ host.Confirm("Accept the task?", func(yes bool) {
 `Prompt(text, done)` opens a centered link:prompt.adoc[line prompt] with the same focus and close behavior. For progress, open a link:progress.adoc[`Progress`] dialog using `Center`. The host redraws its indeterminate bars as they animate.
 
 `Modal` reports whether a dialog is open, for an application that wants to leave focus alone while one is.
+
+== Sized dialogs
+
+`OpenDialog(name, p, footer, key)` uses the `SizedPrimitive` interface to centre a dialog when `footer` is nil, or anchor it above the supplied footer key otherwise. Custom dialogs can implement this interface too. Unsized primitives retain their own placement. `SetDialogColors(border, title)` optionally applies shared border and title colours to subsequent `OpenDialog` calls. Existing `Open` calls retain their explicit placement and colours.
