@@ -22,8 +22,9 @@ const promptPage = "tuingo.prompt"
 // dialog restores focus to the primitive that had it when the dialog opened.
 type Host struct {
 	*tview.Pages
-	app  *tview.Application
-	open []hosted
+	app          *tview.Application
+	open         []hosted
+	dialogColors *dialogColors
 }
 
 // hosted is an open dialog: its page name, the primitive it draws, and the primitive that

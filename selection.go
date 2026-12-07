@@ -9,8 +9,9 @@ import (
 // Unlike Choice, selecting an item commits immediately rather than on Space.
 type Selection struct {
 	*tview.List
-	options []Option
-	title   string
+	options   []Option
+	title     string
+	shortcuts []rune
 }
 
 // NewSelection returns an empty selection dialog.
@@ -39,11 +40,25 @@ func (s *Selection) Show(title string, options []Option, current string) {
 	s.SetTitle(" " + Literal(title) + " ")
 	s.Clear()
 	for i, o := range s.options {
-		s.AddItem(Literal(o.Label), "", 0, nil)
+		var shortcut rune
+		if i < len(s.shortcuts) {
+			shortcut = s.shortcuts[i]
+		}
+		s.AddItem(Literal(o.Label), "", shortcut, nil)
 		if o.Key == current {
 			s.SetCurrentItem(i)
 		}
 	}
+}
+
+// SetShortcuts assigns runes to options in list order, for example "123456789".
+// A shortcut immediately chooses its option just like Enter. Extra runes are
+// ignored and remaining options have no shortcut. Empty disables shortcuts.
+// The highlighted key is preserved. Call on the UI loop.
+func (s *Selection) SetShortcuts(keys string) *Selection {
+	s.shortcuts = []rune(keys)
+	s.Show(s.title, s.options, s.Selected())
+	return s
 }
 
 // Selected returns the highlighted key, empty when the list is empty.

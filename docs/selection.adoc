@@ -1,5 +1,7 @@
 = Selection
 
+`SetShortcuts("123456789")` assigns immediate selection shortcuts in option order. Shortcuts follow replacement options shown with `Show`; extra runes are ignored, and an empty string disables them. Escape retains its cancellation behaviour. Applications supply the labels and chosen action.
+
 image::selection.svg[Selection list]
 
 `NewSelection(pick, close)` is a list of literal `Option` labels keyed by the application. `Show(title, options, current)` replaces its rows and highlights the current key. Arrow, page, Home and End navigation follow tview's list behavior; Enter reports the highlighted key and Escape calls close. Unlike `Choice`, selecting with Enter commits immediately, without a Space toggle.

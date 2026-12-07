@@ -89,6 +89,30 @@ func (c *Checklist) Mark(rows []Row, checked map[string]bool) {
 	}
 }
 
+// Selected returns the highlighted row's key, or empty when no row is present.
+func (c *Checklist) Selected() string {
+	if at := c.GetCurrentItem(); at >= 0 && at < len(c.rows) {
+		return c.rows[at].Key
+	}
+	return ""
+}
+
+// Update replaces rows and checks while keeping the highlighted row by key,
+// even when rows have moved. If it disappeared, Mark's index fallback applies.
+// Unlike Show, Update keeps the current title. Call on the UI loop.
+func (c *Checklist) Update(rows []Row, checked map[string]bool) {
+	key, present := c.Selected(), c.GetItemCount() > 0
+	c.Mark(rows, checked)
+	if present {
+		for i, row := range rows {
+			if row.Key == key {
+				c.SetCurrentItem(i)
+				break
+			}
+		}
+	}
+}
+
 // Size is the dialog's size on a screen: wide enough for the title and the widest label
 // with its box, its indent and the border, one row per row, and never larger than the
 // screen. It fits Center.

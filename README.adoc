@@ -15,7 +15,7 @@ Use `BoardScreen` for board chrome, `CardPane` render callbacks with `DrawGrid` 
 go get github.com/mnohe/tuingo@latest
 ----
 
-Releases are tagged `vX.Y.Z` and listed under https://github.com/mnohe/tuingo/releases[Releases]. After the 1.0.0 release, pin it with `@v1.0.0`.
+Releases are tagged `vX.Y.Z` and listed under https://github.com/mnohe/tuingo/releases[Releases]. Pin the current release with `@v1.3.0`.
 
 Requires Go 1.27.1 or later. From 1.0.0, incompatible public API changes require a new major version. See link:RELEASE_NOTES.adoc[release notes] for the supported behavior.
 

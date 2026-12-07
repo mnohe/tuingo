@@ -1,5 +1,7 @@
 = LaneRow
 
+`FocusNext(currentKey, step)` returns and reveals the next shown lane key, wrapping forwards or backwards in current display order. A removed current lane falls back to the first shown lane; an empty row returns an empty key. Call after `SetLanes`; the application assigns focus to the returned lane primitive.
+
 A board shows its lanes side by side, and a user wants to put them in their own order and scroll through more lanes than the screen holds, with the lane they watch most kept in place. `LaneRow` lays lanes out left to right and keeps their order and scroll, whatever the lanes hold.
 
 image::lanerow.svg[A pinned Needs attention lane with a thick border at the left, then the Build lane filling the middle and the Done lane cut off at the right edge, with Plan scrolled out of view]

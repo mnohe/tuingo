@@ -145,6 +145,25 @@ func (r *LaneRow) ScrollBy(lanes int) {
 // Offset is how many scrolling lanes are scrolled out of view to the left.
 func (r *LaneRow) Offset() int { return r.offset }
 
+// FocusNext returns the key step shown lanes after current, wrapping in either
+// direction, and reveals it. An unknown current key starts at the first lane.
+// Empty rows return an empty key. The caller gives application focus to the
+// returned lane. Call after SetLanes and on the UI loop.
+func (r *LaneRow) FocusNext(current string, step int) string {
+	if len(r.lanes) == 0 {
+		return ""
+	}
+	at := slices.IndexFunc(r.lanes, func(lane Lane) bool { return lane.Key == current })
+	if at < 0 {
+		at = 0
+	} else {
+		at = (at + step%len(r.lanes) + len(r.lanes)) % len(r.lanes)
+	}
+	key := r.lanes[at].Key
+	r.Reveal(key)
+	return key
+}
+
 // Reveal scrolls the least it takes to bring the lane with key whole into view, or as much
 // of it as fits when it is wider than the room the pinned lanes leave.
 func (r *LaneRow) Reveal(key string) {
